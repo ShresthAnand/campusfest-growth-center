@@ -4,7 +4,7 @@
 
 | Deliverable | Where |
 |---|---|
-| 3-slide strategy (PDF) | submitted separately; its full workings are in [`strategy/`](strategy/) |
+| 3-slide strategy (PDF) | [`submission/Shresth_Anand_RISA_Growth_APM_Challenge_A.pdf`](submission/Shresth_Anand_RISA_Growth_APM_Challenge_A.pdf); workings in [`strategy/`](strategy/), slide source in `strategy/deck/` |
 | Working product | **https://campusfest-growth-center-flax-ten.vercel.app** (dashboard, campaign and task management, AI analyst) |
 | Code | this repository |
 
