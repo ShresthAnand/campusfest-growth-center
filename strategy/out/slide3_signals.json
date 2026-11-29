@@ -1,0 +1,130 @@
+{
+  "signals": [
+    {
+      "signal": "nurture_email_sent",
+      "n": 700,
+      "attend": 0.69,
+      "attend_without": 0.6866666666666666,
+      "lift": 0.0033333333333332993
+    },
+    {
+      "signal": "nurture_email_opened",
+      "n": 466,
+      "attend": 0.6888412017167382,
+      "attend_without": 0.6872322193658955,
+      "lift": 0.0016089823508427248
+    },
+    {
+      "signal": "nurture_email_clicked",
+      "n": 233,
+      "attend": 0.6909871244635193,
+      "attend_without": 0.6871834826645891,
+      "lift": 0.003803641798930224
+    },
+    {
+      "signal": "brochure_download",
+      "n": 1499,
+      "attend": 0.7471647765176784,
+      "attend_without": 0.6187548039969254,
+      "lift": 0.12840997252075304
+    },
+    {
+      "signal": "event_question_submitted",
+      "n": 189,
+      "attend": 0.7936507936507936,
+      "attend_without": 0.679816162389889,
+      "lift": 0.11383463126090465
+    },
+    {
+      "signal": "opted_out",
+      "n": 68,
+      "attend": 0.6911764705882353,
+      "attend_without": 0.6874084919472914,
+      "lift": 0.003767978640943914
+    }
+  ],
+  "confirm_speed": [
+    {
+      "bucket": "\u226424h",
+      "n": 0,
+      "attend": null
+    },
+    {
+      "bucket": "24\u201372h",
+      "n": 1388,
+      "attend": 0.7110951008645533
+    },
+    {
+      "bucket": ">72h",
+      "n": 1295,
+      "attend": 0.7243243243243244
+    },
+    {
+      "bucket": "never confirmed pre-event",
+      "n": 117,
+      "attend": 0.0
+    }
+  ],
+  "pacing": [
+    {
+      "t_minus_weeks": 10,
+      "cum_reg": 96,
+      "share": 0.03428571428571429
+    },
+    {
+      "t_minus_weeks": 8,
+      "cum_reg": 539,
+      "share": 0.1925
+    },
+    {
+      "t_minus_weeks": 6,
+      "cum_reg": 1114,
+      "share": 0.39785714285714285
+    },
+    {
+      "t_minus_weeks": 5,
+      "cum_reg": 1301,
+      "share": 0.46464285714285714
+    },
+    {
+      "t_minus_weeks": 4,
+      "cum_reg": 1506,
+      "share": 0.5378571428571428
+    },
+    {
+      "t_minus_weeks": 3,
+      "cum_reg": 1829,
+      "share": 0.6532142857142857
+    },
+    {
+      "t_minus_weeks": 2,
+      "cum_reg": 2190,
+      "share": 0.7821428571428571
+    },
+    {
+      "t_minus_weeks": 1,
+      "cum_reg": 2521,
+      "share": 0.9003571428571429
+    },
+    {
+      "t_minus_weeks": 0,
+      "cum_reg": 2800,
+      "share": 1.0
+    }
+  ],
+  "fallback_cpv": 184.3588265560611,
+  "lifecycle": {
+    "break_even_gap": 0.1764512693330289,
+    "show_now": 0.77,
+    "show_break_even": 0.7958795195021776,
+    "show_plan": 0.8433333333333332
+  },
+  "referral": {
+    "k2025": 0.14642857142857144,
+    "k_plan": 0.23629569598017727
+  },
+  "squad": {
+    "ident": 1126.0835741237538,
+    "visitors": 849.1228295558816
+  }
+}

@@ -1,0 +1,246 @@
+{
+  "targets": {
+    "effective_at": "2025-03-15 09:00:00",
+    "identified_external_people_goal": "3600.0",
+    "registration_goal": "3200.0",
+    "unique_external_visitors_goal": "2200.0",
+    "marketing_budget_inr": "300000.0",
+    "target_version": "Attendee revised plan"
+  },
+  "funnel": {
+    "Daily impressions (events, not people)": 1029015.0,
+    "Daily clicks (events)": 32070.0,
+    "Landing-page sessions (anon)": 24645.0,
+    "Anonymous registration starts": 5548.0,
+    "Identified external people": 3625,
+    "  of which identified before event": 3500,
+    "Identified people who started a registration": 3075,
+    "External people with a registration": 2800,
+    "Registrations confirmed on eve of event": 2500,
+    "Verified external visitors (distinct)": 2050,
+    "  registered visitors": 1925,
+    "  of which confirmed at event": 1925,
+    "  walk-ins / no registration": 125
+  },
+  "campaigns": [
+    {
+      "campaign_id": "C01",
+      "campaign": "Campus Ambassadors",
+      "spend": 42000.0,
+      "impressions": 136929.0,
+      "clicks": 4862.0,
+      "sessions": 3685.0,
+      "anon_starts": 968.0,
+      "identified": 600,
+      "registered": 520,
+      "confirmed": 480,
+      "cancelled": 23,
+      "visitors": 390,
+      "opt_outs": 18
+    },
+    {
+      "campaign_id": "C02",
+      "campaign": "Paid Social",
+      "spend": 93000.0,
+      "impressions": 325693.0,
+      "clicks": 6867.0,
+      "sessions": 5282.0,
+      "anon_starts": 1145.0,
+      "identified": 960,
+      "registered": 680,
+      "confirmed": 580,
+      "cancelled": 60,
+      "visitors": 340,
+      "opt_outs": 117
+    },
+    {
+      "campaign_id": "C03",
+      "campaign": "Creator Partners",
+      "spend": 59000.0,
+      "impressions": 209666.0,
+      "clicks": 5274.0,
+      "sessions": 4066.0,
+      "anon_starts": 720.0,
+      "identified": 490,
+      "registered": 350,
+      "confirmed": 290,
+      "cancelled": 36,
+      "visitors": 175,
+      "opt_outs": 43
+    },
+    {
+      "campaign_id": "C04",
+      "campaign": "College Partnerships",
+      "spend": 31000.0,
+      "impressions": 150205.0,
+      "clicks": 6736.0,
+      "sessions": 5246.0,
+      "anon_starts": 841.0,
+      "identified": 500,
+      "registered": 450,
+      "confirmed": 420,
+      "cancelled": 18,
+      "visitors": 385,
+      "opt_outs": 16
+    },
+    {
+      "campaign_id": "C05",
+      "campaign": "Student Referrals",
+      "spend": 19000.0,
+      "impressions": 72438.0,
+      "clicks": 3453.0,
+      "sessions": 2575.0,
+      "anon_starts": 679.0,
+      "identified": 410,
+      "registered": 350,
+      "confirmed": 320,
+      "cancelled": 18,
+      "visitors": 275,
+      "opt_outs": 14
+    },
+    {
+      "campaign_id": "C06",
+      "campaign": "Organic Search",
+      "spend": 14000.0,
+      "impressions": 68402.0,
+      "clicks": 2404.0,
+      "sessions": 1893.0,
+      "anon_starts": 714.0,
+      "identified": 290,
+      "registered": 250,
+      "confirmed": 225,
+      "cancelled": 17,
+      "visitors": 195,
+      "opt_outs": 11
+    },
+    {
+      "campaign_id": "C07",
+      "campaign": "Community Groups",
+      "spend": 16000.0,
+      "impressions": 65682.0,
+      "clicks": 2474.0,
+      "sessions": 1898.0,
+      "anon_starts": 481.0,
+      "identified": 250,
+      "registered": 200,
+      "confirmed": 185,
+      "cancelled": 11,
+      "visitors": 165,
+      "opt_outs": 10
+    }
+  ],
+  "weekly": [
+    {
+      "week": "2025-01-20",
+      "spend": 5700.0,
+      "identified": 121,
+      "registered": 36,
+      "cum_registered": 36,
+      "cum_spend": 5700.0
+    },
+    {
+      "week": "2025-01-27",
+      "spend": 21300.0,
+      "identified": 287,
+      "registered": 110,
+      "cum_registered": 146,
+      "cum_spend": 27000.0
+    },
+    {
+      "week": "2025-02-03",
+      "spend": 21225.0,
+      "identified": 267,
+      "registered": 200,
+      "cum_registered": 346,
+      "cum_spend": 48225.0
+    },
+    {
+      "week": "2025-02-10",
+      "spend": 25250.0,
+      "identified": 429,
+      "registered": 279,
+      "cum_registered": 625,
+      "cum_spend": 73475.0
+    },
+    {
+      "week": "2025-02-17",
+      "spend": 28275.0,
+      "identified": 293,
+      "registered": 300,
+      "cum_registered": 925,
+      "cum_spend": 101750.0
+    },
+    {
+      "week": "2025-02-24",
+      "spend": 33600.0,
+      "identified": 304,
+      "registered": 249,
+      "cum_registered": 1174,
+      "cum_spend": 135350.0
+    },
+    {
+      "week": "2025-03-03",
+      "spend": 37425.0,
+      "identified": 341,
+      "registered": 174,
+      "cum_registered": 1348,
+      "cum_spend": 172775.0
+    },
+    {
+      "week": "2025-03-10",
+      "spend": 20600.0,
+      "identified": 422,
+      "registered": 258,
+      "cum_registered": 1606,
+      "cum_spend": 193375.0
+    },
+    {
+      "week": "2025-03-17",
+      "spend": 26675.0,
+      "identified": 402,
+      "registered": 324,
+      "cum_registered": 1930,
+      "cum_spend": 220050.0
+    },
+    {
+      "week": "2025-03-24",
+      "spend": 20050.0,
+      "identified": 410,
+      "registered": 354,
+      "cum_registered": 2284,
+      "cum_spend": 240100.0
+    },
+    {
+      "week": "2025-03-31",
+      "spend": 12800.0,
+      "identified": 203,
+      "registered": 346,
+      "cum_registered": 2630,
+      "cum_spend": 252900.0
+    },
+    {
+      "week": "2025-04-07",
+      "spend": 23600.0,
+      "identified": 146,
+      "registered": 170,
+      "cum_registered": 2800,
+      "cum_spend": 276500.0
+    },
+    {
+      "week": "2025-04-14",
+      "spend": -2500.0,
+      "cum_registered": 2800,
+      "cum_spend": 274000.0
+    }
+  ],
+  "status_at_event": {
+    "confirmed": 2500,
+    "cancelled": 183,
+    "waitlisted": 88,
+    "interested": 29
+  },
+  "spend_total": 274000.0,
+  "visitors": 2050,
+  "registered": 2800,
+  "walkins": 125
+}

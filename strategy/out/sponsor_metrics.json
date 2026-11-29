@@ -1,0 +1,102 @@
+{
+  "funnel": {
+    "Brands in universe": 180,
+    "Contacts": 270,
+    "Outreach/intro/inbound attempts": 370,
+    "Brands touched": 180,
+    "Brands replied": 109,
+    "Brands with positive reply": 74,
+    "Brands with meeting held": 60,
+    "Brands qualified (latest)": 60,
+    "Opportunities": 58,
+    "Opportunities partner_confirmed": 24,
+    "  confirmed before event (11 Apr EOD)": 24,
+    "Confirmed brands (distinct)": 24
+  },
+  "qualification": {
+    "dormant": 63,
+    "engaged": 28,
+    "unqualified": 21,
+    "qualified": 60,
+    "unreviewed": 8
+  },
+  "stages": {
+    "proposal_sent": 6,
+    "contacted": 6,
+    "lost": 7,
+    "negotiating": 8,
+    "partner_confirmed": 24,
+    "withdrawn": 1,
+    "prospecting": 6
+  },
+  "confirmed_value": 2240000.0,
+  "confirmed_cash": 2000000.0,
+  "campaigns": [
+    {
+      "campaign_id": "SC01",
+      "campaign": "Brand Discovery Email",
+      "touches": 224,
+      "meetings": 7,
+      "replies": 38,
+      "positive": 14,
+      "opps": 11
+    },
+    {
+      "campaign_id": "SC02",
+      "campaign": "Warm Partner Introductions",
+      "touches": 9,
+      "meetings": 8,
+      "replies": 9,
+      "positive": 9,
+      "opps": 9,
+      "won": 8,
+      "won_val": 785000.0
+    },
+    {
+      "campaign_id": "SC03",
+      "campaign": "Brand Leader LinkedIn",
+      "meetings": 10,
+      "replies": 33,
+      "positive": 14,
+      "touches": 54,
+      "opps": 12
+    },
+    {
+      "campaign_id": "SC04",
+      "campaign": "Partner Interest Form",
+      "touches": 18,
+      "replies": 18,
+      "positive": 15,
+      "meetings": 13,
+      "opps": 7,
+      "won": 7,
+      "won_val": 670000.0
+    },
+    {
+      "campaign_id": "SC05",
+      "campaign": "Creator Network Referrals",
+      "replies": 21,
+      "positive": 19,
+      "touches": 21,
+      "meetings": 15,
+      "opps": 9,
+      "won": 9,
+      "won_val": 785000.0
+    },
+    {
+      "campaign_id": "SC06",
+      "campaign": "Past Conversation Revival",
+      "touches": 44,
+      "replies": 12,
+      "meetings": 7,
+      "positive": 8,
+      "opps": 10
+    }
+  ],
+  "targets": {
+    "effective_at": "2025-03-15 09:00:00",
+    "qualified_brands_goal": "55.0",
+    "confirmed_partnerships_goal": "28.0",
+    "target_version": "Sponsor revised plan"
+  }
+}

@@ -1,0 +1,368 @@
+{
+  "assumptions": {
+    "channels": {
+      "Campus Ambassadors": {
+        "headroom": 2.0,
+        "floor": 20000,
+        "cap": 90000
+      },
+      "Paid Social": {
+        "headroom": 3.0,
+        "floor": 25000,
+        "cap": 120000
+      },
+      "Creator Partners": {
+        "headroom": 2.0,
+        "floor": 10000,
+        "cap": 80000
+      },
+      "College Partnerships": {
+        "headroom": 2.0,
+        "floor": 20000,
+        "cap": 90000
+      },
+      "Student Referrals": {
+        "headroom": 2.0,
+        "floor": 10000,
+        "cap": 70000
+      },
+      "Organic Search": {
+        "headroom": 1.3,
+        "floor": 8000,
+        "cap": 25000
+      },
+      "Community Groups": {
+        "headroom": 1.5,
+        "floor": 8000,
+        "cap": 40000
+      }
+    },
+    "budget": 300000,
+    "capacity": 4000,
+    "walkin_rate": 0.06493506493506493,
+    "stretch": {
+      "lever_cost": 28000,
+      "show_gap_close": 0.5,
+      "reg_gap_close": 0.5,
+      "headroom_mult": 1.25,
+      "widen": [
+        "College Partnerships",
+        "Community Groups",
+        "Student Referrals",
+        "Campus Ambassadors"
+      ],
+      "walkin_rate": 0.1
+    }
+  },
+  "validation": {
+    "rows": [
+      {
+        "channel": "Campus Ambassadors",
+        "spend": 42000.0,
+        "identified": 600.0,
+        "registered": 520.0,
+        "confirmed": 480.0,
+        "visitors": 390.0,
+        "cost_per_visitor": 107.6923076923077,
+        "marginal_visitors_per_1k": 6.383546346765968,
+        "pool_used": 0.5
+      },
+      {
+        "channel": "Paid Social",
+        "spend": 93000.0,
+        "identified": 959.9999999999998,
+        "registered": 679.9999999999999,
+        "confirmed": 579.9999999999999,
+        "visitors": 339.9999999999999,
+        "cost_per_visitor": 273.52941176470597,
+        "marginal_visitors_per_1k": 2.9582377058012526,
+        "pool_used": 0.33333333333333326
+      },
+      {
+        "channel": "Creator Partners",
+        "spend": 59000.0,
+        "identified": 490.0,
+        "registered": 350.0,
+        "confirmed": 290.0,
+        "visitors": 175.0,
+        "cost_per_visitor": 337.14285714285717,
+        "marginal_visitors_per_1k": 2.0439152970402574,
+        "pool_used": 0.5
+      },
+      {
+        "channel": "College Partnerships",
+        "spend": 31000.0,
+        "identified": 499.9999999999999,
+        "registered": 449.9999999999999,
+        "confirmed": 419.9999999999999,
+        "visitors": 384.9999999999999,
+        "cost_per_visitor": 80.51948051948054,
+        "marginal_visitors_per_1k": 8.512913510858368,
+        "pool_used": 0.4999999999999999
+      },
+      {
+        "channel": "Student Referrals",
+        "spend": 19000.0,
+        "identified": 409.9999999999999,
+        "registered": 349.9999999999999,
+        "confirmed": 319.9999999999999,
+        "visitors": 274.9999999999999,
+        "cost_per_visitor": 69.09090909090912,
+        "marginal_visitors_per_1k": 9.851600565813897,
+        "pool_used": 0.4999999999999999
+      },
+      {
+        "channel": "Organic Search",
+        "spend": 14000.0,
+        "identified": 290.0,
+        "registered": 249.99999999999997,
+        "confirmed": 224.99999999999997,
+        "visitors": 194.99999999999997,
+        "cost_per_visitor": 71.79487179487181,
+        "marginal_visitors_per_1k": 5.8172334210337056,
+        "pool_used": 0.7692307692307693
+      },
+      {
+        "channel": "Community Groups",
+        "spend": 16000.0,
+        "identified": 250.0,
+        "registered": 200.0,
+        "confirmed": 185.0,
+        "visitors": 165.0,
+        "cost_per_visitor": 96.96969696969697,
+        "marginal_visitors_per_1k": 5.474616351680851,
+        "pool_used": 0.6666666666666666
+      }
+    ],
+    "total": {
+      "spend": 274000.0,
+      "reach_clicks": 32070.0,
+      "identified": 3500.0,
+      "registered": 2800.0,
+      "confirmed": 2500.0,
+      "reg_visitors": 1924.9999999999995,
+      "walkins": 124.99999999999996,
+      "visitors_uncapped": 2049.9999999999995,
+      "visitors": 2049.9999999999995,
+      "cost_per_visitor": 133.65853658536588
+    }
+  },
+  "base": {
+    "rows": [
+      {
+        "channel": "Campus Ambassadors",
+        "spend": 78000,
+        "identified": 868.7731458978564,
+        "registered": 752.9367264448089,
+        "confirmed": 695.0185167182851,
+        "visitors": 564.7025448336067,
+        "cost_per_visitor": 138.12581634988595,
+        "marginal_visitors_per_1k": 3.5240032907573777,
+        "pool_used": 0.723977621581547
+      },
+      {
+        "channel": "Paid Social",
+        "spend": 51000,
+        "identified": 574.1751598229806,
+        "registered": 406.7074048746113,
+        "confirmed": 346.8974923930508,
+        "visitors": 203.35370243730563,
+        "cost_per_visitor": 250.7945485562202,
+        "marginal_visitors_per_1k": 3.5526968672836006,
+        "pool_used": 0.19936637493853493
+      },
+      {
+        "channel": "Creator Partners",
+        "spend": 12000,
+        "identified": 128.86267537396523,
+        "registered": 92.04476812426088,
+        "confirmed": 76.26566501724474,
+        "visitors": 46.02238406213045,
+        "cost_per_visitor": 260.7426852072665,
+        "marginal_visitors_per_1k": 3.5503114238469777,
+        "pool_used": 0.13149252589180124
+      },
+      {
+        "channel": "College Partnerships",
+        "spend": 70000,
+        "identified": 790.9477488742906,
+        "registered": 711.8529739868616,
+        "confirmed": 664.3961090544042,
+        "visitors": 609.0297666332038,
+        "cost_per_visitor": 114.936910862287,
+        "marginal_visitors_per_1k": 3.5592874661667793,
+        "pool_used": 0.7909477488742906
+      },
+      {
+        "channel": "Student Referrals",
+        "spend": 47000,
+        "identified": 672.3747299022772,
+        "registered": 573.9784279653586,
+        "confirmed": 524.7802769968993,
+        "visitors": 450.9830505442103,
+        "cost_per_visitor": 104.21677697927706,
+        "marginal_visitors_per_1k": 3.5471834010320435,
+        "pool_used": 0.8199691828076551
+      },
+      {
+        "channel": "Organic Search",
+        "spend": 19000,
+        "identified": 325.46731284495667,
+        "registered": 280.57526969392813,
+        "confirmed": 252.51774272453534,
+        "visitors": 218.84871036126395,
+        "cost_per_visitor": 86.81796647846724,
+        "marginal_visitors_per_1k": 3.445720344758513,
+        "pool_used": 0.8633085221351636
+      },
+      {
+        "channel": "Community Groups",
+        "spend": 23000,
+        "identified": 297.70178519068054,
+        "registered": 238.16142815254443,
+        "confirmed": 220.2993210411036,
+        "visitors": 196.48317822584917,
+        "cost_per_visitor": 117.05836707080574,
+        "marginal_visitors_per_1k": 3.385424566006691,
+        "pool_used": 0.7938714271751481
+      }
+    ],
+    "total": {
+      "spend": 300000,
+      "reach_clicks": 34496.512154402335,
+      "identified": 3658.302557907007,
+      "registered": 3056.2569992423737,
+      "confirmed": 2780.175123945523,
+      "reg_visitors": 2289.4233370975703,
+      "walkins": 148.66385305828376,
+      "visitors_uncapped": 2438.087190155854,
+      "visitors": 2438.087190155854,
+      "cost_per_visitor": 123.04728116832548
+    }
+  },
+  "stretch": {
+    "rows": [
+      {
+        "channel": "Campus Ambassadors",
+        "spend": 71000,
+        "identified": 867.4989803920562,
+        "registered": 766.2907660129829,
+        "confirmed": 707.3453224735227,
+        "visitors": 611.5589767218999,
+        "cost_per_visitor": 116.09673425215132,
+        "marginal_visitors_per_1k": 5.390333131156581,
+        "pool_used": 0.5783326535947041
+      },
+      {
+        "channel": "Paid Social",
+        "spend": 40000,
+        "identified": 460.89726861021825,
+        "registered": 370.6382201740505,
+        "confirmed": 316.13259956021955,
+        "visitors": 237.5536631752799,
+        "cost_per_visitor": 168.38300645562282,
+        "marginal_visitors_per_1k": 5.424204626817328,
+        "pool_used": 0.16003377382299244
+      },
+      {
+        "channel": "Creator Partners",
+        "spend": 10000,
+        "identified": 108.6271131848154,
+        "registered": 87.67759849917243,
+        "confirmed": 72.64715304217145,
+        "visitors": 55.21601143578835,
+        "cost_per_visitor": 181.10688801977614,
+        "marginal_visitors_per_1k": 5.173157269588245,
+        "pool_used": 0.11084399304573
+      },
+      {
+        "channel": "College Partnerships",
+        "spend": 65000,
+        "identified": 821.7047282520407,
+        "registered": 739.5342554268367,
+        "confirmed": 690.2319717317142,
+        "visitors": 632.7126407540713,
+        "cost_per_visitor": 102.73226076617111,
+        "marginal_visitors_per_1k": 5.389788124430197,
+        "pool_used": 0.6573637826016325
+      },
+      {
+        "channel": "Student Referrals",
+        "spend": 48000,
+        "identified": 742.9904170128286,
+        "registered": 651.4757436978339,
+        "confirmed": 595.6349656665909,
+        "visitors": 528.9362585737174,
+        "cost_per_visitor": 90.74817470338022,
+        "marginal_visitors_per_1k": 5.325716215394209,
+        "pool_used": 0.7248686995247109
+      },
+      {
+        "channel": "Organic Search",
+        "spend": 16000,
+        "identified": 306.4422590944539,
+        "registered": 269.9861972366654,
+        "confirmed": 242.98757751299888,
+        "visitors": 216.66392328242398,
+        "cost_per_visitor": 73.84708888126156,
+        "marginal_visitors_per_1k": 4.9607031485174105,
+        "pool_used": 0.8128441885794533
+      },
+      {
+        "channel": "Community Groups",
+        "spend": 22000,
+        "identified": 304.37884587171317,
+        "registered": 258.7220189909562,
+        "confirmed": 239.3178675666345,
+        "visitors": 216.41018880181025,
+        "cost_per_visitor": 101.65879953160491,
+        "marginal_visitors_per_1k": 5.436271831366923,
+        "pool_used": 0.6493415378596548
+      }
+    ],
+    "total": {
+      "spend": 300000,
+      "reach_clicks": 34375.540482170996,
+      "identified": 3612.5396124181266,
+      "registered": 3144.324800038498,
+      "confirmed": 2864.297457553852,
+      "reg_visitors": 2499.051662744991,
+      "walkins": 249.90516627449912,
+      "visitors_uncapped": 2748.95682901949,
+      "visitors": 2748.95682901949,
+      "cost_per_visitor": 109.13230678380835
+    }
+  },
+  "sensitivity": [
+    {
+      "input": "Pool headroom \u00b125%",
+      "low": 2260.335206669605,
+      "high": 2615.2806201964463
+    },
+    {
+      "input": "Acquisition cost \u00b120%",
+      "low": 2236.8453833363533,
+      "high": 2701.4822213080156
+    },
+    {
+      "input": "Identified\u2192registered \u00b15pp",
+      "low": 2293.9756154796414,
+      "high": 2582.2711036579776
+    },
+    {
+      "input": "Confirmed\u2192attended \u00b15pp",
+      "low": 2290.242117915732,
+      "high": 2586.195340413551
+    },
+    {
+      "input": "Walk-ins \u00b150%",
+      "low": 2363.7552636267123,
+      "high": 2512.419116684996
+    }
+  ],
+  "monte_carlo": {
+    "p10": 2079.221503990704,
+    "p50": 2304.3558793699376,
+    "p90": 2576.458581049819
+  }
+}

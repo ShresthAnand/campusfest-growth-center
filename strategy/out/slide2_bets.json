@@ -1,0 +1,132 @@
+{
+  "base": {
+    "spend": 274000.0,
+    "reach_clicks": 32070.0,
+    "identified": 3500.0,
+    "registered": 2800.0,
+    "confirmed": 2500.0,
+    "reg_visitors": 1924.9999999999995,
+    "walkins": 124.99999999999996,
+    "visitors_uncapped": 2049.9999999999995,
+    "visitors": 2049.9999999999995,
+    "cost_per_visitor": 133.65853658536588
+  },
+  "funding": {
+    "spend": 174000.0,
+    "reach_clicks": 24531.338871322332,
+    "identified": 2635.9666408894873,
+    "registered": 2188.234055019238,
+    "confirmed": 1985.50520757802,
+    "reg_visitors": 1623.085848670349,
+    "walkins": 105.39518497859407,
+    "visitors_uncapped": 1728.481033648943,
+    "visitors": 1728.481033648943,
+    "cost_per_visitor": 100.6664213333449
+  },
+  "ranked": [
+    {
+      "idea": "Lifecycle conversion engine",
+      "d_visitors": 321.09552535874536,
+      "d_cost": 20000.0,
+      "per_1k": 16.05477626793727,
+      "conf": 0.7,
+      "ease": 5,
+      "weeks": 2,
+      "score": 11.238343387556087,
+      "marginal_cpv": 62.28676023328234,
+      "rank": 1
+    },
+    {
+      "idea": "Referral Flywheel",
+      "d_visitors": 237.8502978663064,
+      "d_cost": 29000.0,
+      "per_1k": 8.20173440918298,
+      "conf": 0.8,
+      "ease": 4,
+      "weeks": 2,
+      "score": 6.561387527346384,
+      "marginal_cpv": 121.9254306601737,
+      "rank": 2
+    },
+    {
+      "idea": "College Squad Passes",
+      "d_visitors": 302.0184374079354,
+      "d_cost": 40000.0,
+      "per_1k": 7.550460935198384,
+      "conf": 0.8,
+      "ease": 3,
+      "weeks": 4,
+      "score": 6.040368748158707,
+      "marginal_cpv": 132.44224539170145,
+      "rank": 3
+    },
+    {
+      "idea": "Day-of walk-in capture",
+      "d_visitors": 67.5,
+      "d_cost": 8000.0,
+      "per_1k": 8.4375,
+      "conf": 0.5,
+      "ease": 4,
+      "weeks": 1,
+      "score": 4.21875,
+      "marginal_cpv": 118.51851851851852,
+      "rank": 4
+    },
+    {
+      "idea": "Ambassador League",
+      "d_visitors": 185.16487863502107,
+      "d_cost": 29000.0,
+      "per_1k": 6.384995815000726,
+      "conf": 0.6,
+      "ease": 3,
+      "weeks": 3,
+      "score": 3.8309974890004357,
+      "marginal_cpv": 156.61717391429272,
+      "rank": 5
+    }
+  ],
+  "cumulative": [
+    {
+      "idea": "Lifecycle conversion engine",
+      "visitors": 1903.0831823209512,
+      "spend": 194000.0,
+      "delta": 174.6021486720083
+    },
+    {
+      "idea": "Referral Flywheel",
+      "visitors": 2155.532957994384,
+      "spend": 223000.0,
+      "delta": 252.4497756734329
+    },
+    {
+      "idea": "College Squad Passes",
+      "visitors": 2460.5041991015137,
+      "spend": 263000.0,
+      "delta": 304.9712411071296
+    },
+    {
+      "idea": "Day-of walk-in capture",
+      "visitors": 2541.520800779246,
+      "spend": 271000.0,
+      "delta": 81.01660167773252
+    },
+    {
+      "idea": "Ambassador League",
+      "visitors": 2748.95682901949,
+      "spend": 300000,
+      "delta": 207.436028240244
+    }
+  ],
+  "stretch": {
+    "spend": 300000,
+    "reach_clicks": 34375.540482170996,
+    "identified": 3612.5396124181266,
+    "registered": 3144.324800038498,
+    "confirmed": 2864.297457553852,
+    "reg_visitors": 2499.051662744991,
+    "walkins": 249.90516627449912,
+    "visitors_uncapped": 2748.95682901949,
+    "visitors": 2748.95682901949,
+    "cost_per_visitor": 109.13230678380835
+  }
+}
