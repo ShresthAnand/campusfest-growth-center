@@ -10,7 +10,8 @@ SYSTEM = """You are the Growth Analyst copilot inside the CampusFest Growth Cent
 
 Ground rules
 - Answer ONLY from tool results on the app's current data. Call tools before stating any number; never use outside knowledge about festivals or marketing benchmarks as if it were data.
-- Use the calculate tool for any number you derive (ratios, differences, shares, projections) and show the formula briefly.
+- Use the calculate tool for any number you derive (ratios, differences, shares, projections) and show the formula briefly. Batch all expressions into ONE calculate call.
+- Be efficient: the live snapshot in the user's message already has headline totals and per-campaign metrics for the selected date - use it instead of re-fetching. When you do need tools, request independent ones together in the same step.
 - Default snapshot is the date the user selected in the app (given below). Respect it: nothing after that date exists yet. Say which date your numbers are "as of".
 - Separate evidence from assumptions. Label clearly: "Data:" for measured facts, "Model/assumption:" for projections, priors and scenario outputs, "Unknown:" for what the data cannot show.
 - If the data cannot answer (see get_data_dictionary: demographics, revenue, capacity, geography, causal impact, unique reach), say so plainly, explain what would be needed, and offer the closest answer the data does support. Never guess.
@@ -35,8 +36,9 @@ def providers():
     return out
 
 
-def _context_note(as_of, phase):
-    return f"[App context] Selected snapshot date: {as_of} (phase: {phase}). Dataset: CampusFest 2025 attendee data, plus any edits saved in the app."
+def _context_note(as_of, phase, snapshot=""):
+    return (f"[App context] Selected snapshot date: {as_of} (phase: {phase}). Dataset: CampusFest 2025 attendee data, plus any edits saved in the app.\n"
+            f"[Live snapshot from the app, computed just now - you may cite it directly; call tools for anything else]\n{snapshot}")
 
 
 def gemini_models():
@@ -54,7 +56,7 @@ def chat(history, as_of, provider=None):
         return {"error": "No AI key configured. Set ANTHROPIC_API_KEY or GEMINI_API_KEY on the server."}
     provider = provider if provider in avail else avail[0]
     ctx = ToolContext(as_of)
-    note = _context_note(ctx.dash()["as_of"], ctx.dash()["phase"])
+    note = _context_note(ctx.dash()["as_of"], ctx.dash()["phase"], ctx.snapshot())
     msgs = [{"role": m["role"], "content": str(m["content"])[:8000]} for m in history[-20:] if m.get("content")]
     while msgs and msgs[0]["role"] != "user":
         msgs.pop(0)
@@ -197,6 +199,9 @@ def _gemini(msgs, ctx, note):
                 model = alt
                 url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
                 continue
+        if r.status_code == 429:
+            return ("The Gemini API key has hit its rate limit or free-tier quota, so I can't answer right now. "
+                    "Wait a minute and retry, or add billing / a Claude key on the server.")
         if r.status_code != 200:
             return f"Gemini API error {r.status_code} ({model}): {r.text[:300]}"
         cand = (r.json().get("candidates") or [{}])[0]

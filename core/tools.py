@@ -49,8 +49,9 @@ SPECS = [
     {"name": "list_tasks", "description": "Tasks with owner, due date, status, linked campaign/initiative. Overdue = not done and due before the selected date.",
      "input_schema": _obj({"status": {"type": "string"}, "owner": {"type": "string"}, "campaign_id": {"type": "string"},
                            "initiative_id": {"type": "string"}, "overdue_only": {"type": "boolean"}, "as_of": AS_OF})},
-    {"name": "calculate", "description": "Evaluate an arithmetic expression exactly (+ - * / ** % parentheses, round, min, max, abs). Use for every derived number you state.",
-     "input_schema": _obj({"expression": {"type": "string"}}, ["expression"])},
+    {"name": "calculate", "description": "Evaluate arithmetic exactly (+ - * / ** % parentheses, round, min, max, abs). Put ALL the numbers you need in ONE call via 'expressions' (a list). Use for every derived number you state.",
+     "input_schema": _obj({"expressions": {"type": "array", "items": {"type": "string"}, "description": "e.g. [\"125/2050*100\", \"93000/340\"]"},
+                           "expression": {"type": "string", "description": "single expression (legacy)"}})},
     {"name": "propose_task", "description": "Propose creating a task. Does NOT create it: the user sees a confirmation card and decides. Say that it is awaiting confirmation.",
      "input_schema": _obj({"title": {"type": "string"}, "owner": {"type": "string"}, "due": {"type": "string", "description": "YYYY-MM-DD"},
                            "priority": {"type": "string", "enum": ["low", "medium", "high"]}, "campaign_id": {"type": "string"},
@@ -99,6 +100,22 @@ class ToolContext:
         if a not in self._dash:
             self._dash[a] = compute(self.ds, a, self.state["settings"], self.state["campaign_meta"])
         return self._dash[a]
+
+    def snapshot(self):
+        """Compact live numbers given to the model up front, so simple questions need no tool round-trip."""
+        D = self.dash()
+        t, tg, r = D["totals"], D["targets"], D["rates"]
+        camps = [{k: (round(c[k], 3) if isinstance(c[k], float) else c[k]) for k in
+                  ("campaign_id", "campaign", "owner", "status", "spend", "budget", "identified", "registered", "confirmed",
+                   "visitors", "ident_to_reg", "reg_to_conf", "conf_to_visit", "cost_per_reg", "cost_per_confirmed",
+                   "cost_per_visitor", "opt_outs")} | {"recommendation": c["recommendation"]["action"]} for c in D["campaigns"]]
+        return json.dumps({"as_of": D["as_of"], "phase": D["phase"], "days_to_event": D["days_to_event"],
+                           "targets": {k: tg[k] for k in ("version", "identified", "registered", "visitors", "budget")},
+                           "totals": {k: t[k] for k in ("identified", "registered", "confirmed", "visitors", "visitors_registered",
+                                                         "walkins", "marketing_spend_inr", "opt_outs", "status")},
+                           "rates": {k: (round(v, 4) if isinstance(v, float) else v) for k, v in r.items()},
+                           "projection": {k: D["projection"].get(k) for k in ("registered", "visitors", "spend", "kind")},
+                           "campaigns": camps}, default=str, separators=(",", ":"))
 
     def run(self, name, args):
         args = args or {}
@@ -162,8 +179,17 @@ class ToolContext:
             out.append({**t, "overdue": bool(od)})
         return {"as_of": a, "count": len(out), "tasks": out}
 
-    def t_calculate(self, expression):
-        return {"expression": expression, "result": safe_eval(expression)}
+    def t_calculate(self, expressions=None, expression=None):
+        exprs = list(expressions or []) + ([expression] if expression else [])
+        if not exprs:
+            return {"error": "give 'expressions'"}
+        out = []
+        for e in exprs[:30]:
+            try:
+                out.append({"expression": e, "result": safe_eval(e)})
+            except Exception as ex:
+                out.append({"expression": e, "error": str(ex)})
+        return {"results": out, "result": out[0].get("result") if len(out) == 1 else None}
 
     # ---- proposals (need confirmation)
     def _propose(self, kind, op, payload, rationale):

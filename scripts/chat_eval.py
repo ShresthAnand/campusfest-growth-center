@@ -29,6 +29,7 @@ def run(name, as_of, turns):
         for p in r.get("proposals") or []:
             print("PROPOSAL:", json.dumps(p)[:300])
         hist.append({"role": "assistant", "content": ans or ""})
+        time.sleep(int(__import__("os").environ.get("EVAL_PAUSE", "0")))
 
 
 if __name__ == "__main__":
