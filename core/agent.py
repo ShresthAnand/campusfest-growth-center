@@ -180,6 +180,9 @@ def _gemini(msgs, ctx, note):
                 continue
         except httpx.TimeoutException:
             r = httpx.Response(504, text="timeout")
+        if r.status_code == 429 and "quota" in r.text.lower():
+            return ("The Gemini API key has used up its quota, so I can't answer right now. "
+                    "Free-tier quotas reset daily; or enable billing on the key, or add a Claude key on the server.")
         if r.status_code in (429, 500, 503, 504) and busy_retries < 3:
             # overloaded: back off, and after two misses switch to another available flash model
             busy_retries += 1
