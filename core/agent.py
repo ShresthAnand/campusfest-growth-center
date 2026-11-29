@@ -167,9 +167,15 @@ def _gemini(msgs, ctx, note):
     busy_retries, tried = 0, {model}
     for _ in range(MAX_STEPS + 4):
         try:
+            gen = {"temperature": 0.2}
+            if not _GEMINI_RESOLVED.get("no_thinking_cfg"):
+                gen["thinkingConfig"] = {"thinkingLevel": os.environ.get("GEMINI_THINKING", "low")}
             r = httpx.post(url, params={"key": key}, timeout=httpx.Timeout(40.0, connect=10.0), json={
                 "systemInstruction": {"parts": [{"text": SYSTEM}]}, "contents": contents,
-                "tools": [{"functionDeclarations": decls}], "generationConfig": {"temperature": 0.2}})
+                "tools": [{"functionDeclarations": decls}], "generationConfig": gen})
+            if r.status_code == 400 and "thinking" in r.text.lower() and "thinkingConfig" in gen:
+                _GEMINI_RESOLVED["no_thinking_cfg"] = True   # model doesn't accept thinkingLevel: retry without
+                continue
         except httpx.TimeoutException:
             r = httpx.Response(504, text="timeout")
         if r.status_code in (429, 500, 503, 504) and busy_retries < 3:
