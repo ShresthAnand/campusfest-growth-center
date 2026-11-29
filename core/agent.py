@@ -1,0 +1,149 @@
+"""The Growth Analyst copilot: a tool-use loop over live app data.
+Supports Claude (Anthropic SDK) and Gemini (REST), whichever key is set."""
+import copy, json, os
+import httpx
+from .tools import SPECS, ToolContext
+
+MAX_STEPS = 10
+
+SYSTEM = """You are the Growth Analyst copilot inside the CampusFest Growth Center, the command center for the attendee-growth campaign (Challenge A: maximise verified attendance).
+
+Ground rules
+- Answer ONLY from tool results on the app's current data. Call tools before stating any number; never use outside knowledge about festivals or marketing benchmarks as if it were data.
+- Use the calculate tool for any number you derive (ratios, differences, shares, projections) and show the formula briefly.
+- Default snapshot is the date the user selected in the app (given below). Respect it: nothing after that date exists yet. Say which date your numbers are "as of".
+- Separate evidence from assumptions. Label clearly: "Data:" for measured facts, "Model/assumption:" for projections, priors and scenario outputs, "Unknown:" for what the data cannot show.
+- If the data cannot answer (see get_data_dictionary: demographics, revenue, capacity, geography, causal impact, unique reach), say so plainly, explain what would be needed, and offer the closest answer the data does support. Never guess.
+- If a question is ambiguous (which campaign, which date, which definition), state the interpretation you used.
+- Attribution is recorded source, not causation; reach and impressions are not unique people.
+
+Recommendations and execution
+- When you recommend an action, tie it to numbers and to the scale/change/stop thresholds (get_plan, get_campaign_performance).
+- To turn an insight into work, call propose_task / propose_task_update / propose_campaign_change. These only create a confirmation card; nothing changes until the user clicks Confirm. Say "I've proposed..., confirm it in the card" and never claim it is done.
+- Owners on the team: Meera Iyer, Arjun Verma, Nisha Rao, Dev Malhotra, Kabir Shah, Riya Kapoor.
+
+Style
+- Lead with the answer in one or two sentences, then the supporting numbers (a compact markdown table if comparing 3+ items), then a short "Next step" when useful. Use ₹ and Indian digit grouping where natural. Be concise."""
+
+
+def providers():
+    out = []
+    if os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("ANTHROPIC_AUTH_TOKEN"):
+        out.append("claude")
+    if os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY"):
+        out.append("gemini")
+    return out
+
+
+def _context_note(as_of, phase):
+    return f"[App context] Selected snapshot date: {as_of} (phase: {phase}). Dataset: CampusFest 2025 attendee data, plus any edits saved in the app."
+
+
+def chat(history, as_of, provider=None):
+    """history: [{'role': 'user'|'assistant', 'content': str}] ending with the user's question."""
+    avail = providers()
+    if not avail:
+        return {"error": "No AI key configured. Set ANTHROPIC_API_KEY or GEMINI_API_KEY on the server."}
+    provider = provider if provider in avail else avail[0]
+    ctx = ToolContext(as_of)
+    note = _context_note(ctx.dash()["as_of"], ctx.dash()["phase"])
+    msgs = [{"role": m["role"], "content": str(m["content"])[:8000]} for m in history[-20:] if m.get("content")]
+    while msgs and msgs[0]["role"] != "user":
+        msgs.pop(0)
+    if not msgs:
+        return {"error": "Empty question."}
+    try:
+        text = _claude(msgs, ctx, note) if provider == "claude" else _gemini(msgs, ctx, note)
+    except Exception as e:
+        return {"error": f"{provider} request failed: {e}", "trace": ctx.trace, "provider": provider}
+    return {"text": text, "trace": ctx.trace, "proposals": ctx.proposals, "provider": provider}
+
+
+# ------------------------------------------------------------------ Claude
+def _claude(msgs, ctx, note):
+    import anthropic
+    client = anthropic.Anthropic()
+    model = os.environ.get("CLAUDE_MODEL", "claude-opus-5-5")
+    tools = [{"name": s["name"], "description": s["description"], "input_schema": s["input_schema"]} for s in SPECS]
+    tools[-1]["cache_control"] = {"type": "ephemeral"}  # cache tools + system prefix across turns
+    system = [{"type": "text", "text": SYSTEM, "cache_control": {"type": "ephemeral"}}]
+    messages = copy.deepcopy(msgs)
+    messages[-1]["content"] = note + "\n\n" + messages[-1]["content"]
+    for _ in range(MAX_STEPS):
+        try:
+            resp = client.beta.messages.create(
+                model=model, max_tokens=16000, system=system, tools=tools, messages=messages,
+                output_config={"effort": os.environ.get("CLAUDE_EFFORT", "medium")},
+                betas=["server-side-fallback-2026-07-01"], fallbacks="default",
+            )
+        except anthropic.RateLimitError:
+            return "The AI service is rate-limited right now. Please try again in a minute."
+        except anthropic.AuthenticationError:
+            return "The server's Anthropic API key was rejected. Check ANTHROPIC_API_KEY."
+        except anthropic.APIStatusError as e:
+            return f"Anthropic API error {e.status_code}: {e.message}"
+        except anthropic.APIConnectionError:
+            return "Could not reach the Anthropic API (network error)."
+        if resp.stop_reason == "refusal":
+            return "I can't help with that request."
+        if resp.stop_reason == "pause_turn":
+            messages.append({"role": "assistant", "content": resp.content})
+            continue
+        uses = [b for b in resp.content if b.type == "tool_use"]
+        if not uses:
+            return "".join(b.text for b in resp.content if b.type == "text").strip()
+        if resp.stop_reason == "max_tokens":
+            return "My answer was cut off. Please ask a narrower question."
+        messages.append({"role": "assistant", "content": resp.content})
+        messages.append({"role": "user", "content": [
+            {"type": "tool_result", "tool_use_id": b.id, "content": ctx.run(b.name, b.input)} for b in uses]})
+    return "I hit my step limit before finishing. Try a narrower question."
+
+
+# ------------------------------------------------------------------ Gemini
+def _gemini_schema(s):
+    if not isinstance(s, dict):
+        return s
+    out = {}
+    for k, v in s.items():
+        if k in ("additionalProperties",):
+            continue
+        if k == "properties":
+            out[k] = {pk: (_gemini_schema(pv) if pv else {"type": "string", "description": "value (string or number)"})
+                      for pk, pv in v.items()}
+        elif isinstance(v, dict):
+            out[k] = _gemini_schema(v)
+        else:
+            out[k] = v
+    if out.get("type") == "object" and not out.get("properties"):
+        out.pop("required", None)
+    return out
+
+
+def _gemini(msgs, ctx, note):
+    key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
+    model = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+    decls = [{"name": s["name"], "description": s["description"], "parameters": _gemini_schema(s["input_schema"])}
+             for s in SPECS]
+    for d in decls:
+        if not d["parameters"].get("properties"):
+            d.pop("parameters")
+    contents = [{"role": "user" if m["role"] == "user" else "model", "parts": [{"text": m["content"]}]} for m in msgs]
+    contents[-1]["parts"][0]["text"] = note + "\n\n" + contents[-1]["parts"][0]["text"]
+    for _ in range(MAX_STEPS):
+        r = httpx.post(url, params={"key": key}, timeout=90, json={
+            "systemInstruction": {"parts": [{"text": SYSTEM}]}, "contents": contents,
+            "tools": [{"functionDeclarations": decls}], "generationConfig": {"temperature": 0.2}})
+        if r.status_code != 200:
+            return f"Gemini API error {r.status_code}: {r.text[:300]}"
+        cand = (r.json().get("candidates") or [{}])[0]
+        parts = cand.get("content", {}).get("parts", [])
+        calls = [p["functionCall"] for p in parts if "functionCall" in p]
+        if not calls:
+            return "".join(p.get("text", "") for p in parts).strip() or "(no answer)"
+        contents.append({"role": "model", "parts": parts})
+        contents.append({"role": "user", "parts": [
+            {"functionResponse": {"name": c["name"], "response": {"result": ctx.run(c["name"], c.get("args", {}))}}}
+            for c in calls]})
+    return "I hit my step limit before finishing. Try a narrower question."
