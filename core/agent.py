@@ -39,6 +39,14 @@ def _context_note(as_of, phase):
     return f"[App context] Selected snapshot date: {as_of} (phase: {phase}). Dataset: CampusFest 2025 attendee data, plus any edits saved in the app."
 
 
+def gemini_models():
+    key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
+    if not key:
+        return []
+    r = httpx.get("https://generativelanguage.googleapis.com/v1beta/models", params={"key": key, "pageSize": 200}, timeout=20)
+    return [m["name"].split("/", 1)[-1] for m in r.json().get("models", []) if "generateContent" in m.get("supportedGenerationMethods", [])]
+
+
 def chat(history, as_of, provider=None):
     """history: [{'role': 'user'|'assistant', 'content': str}] ending with the user's question."""
     avail = providers()
@@ -153,13 +161,16 @@ def _gemini(msgs, ctx, note):
     contents[-1]["parts"][0]["text"] = note + "\n\n" + contents[-1]["parts"][0]["text"]
     busy_retries, tried = 0, {model}
     for _ in range(MAX_STEPS + 4):
-        r = httpx.post(url, params={"key": key}, timeout=90, json={
-            "systemInstruction": {"parts": [{"text": SYSTEM}]}, "contents": contents,
-            "tools": [{"functionDeclarations": decls}], "generationConfig": {"temperature": 0.2}})
-        if r.status_code in (429, 500, 503) and busy_retries < 4:
+        try:
+            r = httpx.post(url, params={"key": key}, timeout=httpx.Timeout(40.0, connect=10.0), json={
+                "systemInstruction": {"parts": [{"text": SYSTEM}]}, "contents": contents,
+                "tools": [{"functionDeclarations": decls}], "generationConfig": {"temperature": 0.2}})
+        except httpx.TimeoutException:
+            r = httpx.Response(504, text="timeout")
+        if r.status_code in (429, 500, 503, 504) and busy_retries < 3:
             # overloaded: back off, and after two misses switch to another available flash model
             busy_retries += 1
-            if busy_retries >= 2:
+            if busy_retries >= 1:
                 alt = _pick_gemini_model(key, exclude=tried)
                 if alt:
                     tried.add(alt); model = alt
