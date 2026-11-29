@@ -42,11 +42,22 @@ def _sb():
     return url, headers
 
 
+def _check(r):
+    if r.status_code < 300:
+        return
+    key = os.environ.get("SUPABASE_SERVICE_ROLE_KEY", "").strip()
+    kind = ("new secret key (sb_secret_)" if key.startswith("sb_secret_") else
+            "publishable key (sb_publishable_) - use the SECRET key instead" if key.startswith("sb_publishable_") else
+            "legacy JWT key" if key.startswith("eyJ") else "unrecognised key format")
+    raise RuntimeError(f"Supabase {r.status_code}: {r.text[:200]} | key type: {kind}, length {len(key)}. "
+                       "Check SUPABASE_SERVICE_ROLE_KEY in Vercel and redeploy.")
+
+
 def load_all():
     if backend() == "supabase":
         url, h = _sb()
         r = httpx.get(url, params={"select": "key,value"}, headers=h, timeout=15)
-        r.raise_for_status()
+        _check(r)
         return {row["key"]: row["value"] for row in r.json()}
     p = _file_path()
     if not os.path.exists(p):
@@ -63,9 +74,9 @@ def save(updates):
         ups = [{"key": k, "value": v} for k, v in updates.items() if v is not None]
         if ups:
             r = httpx.post(url, json=ups, headers={**h, "Prefer": "resolution=merge-duplicates"}, timeout=30)
-            r.raise_for_status()
+            _check(r)
         for k in dels:
-            httpx.delete(url, params={"key": f"eq.{k}"}, headers=h, timeout=15).raise_for_status()
+            _check(httpx.delete(url, params={"key": f"eq.{k}"}, headers=h, timeout=15))
         return
     with _lock:
         cur = load_all()
