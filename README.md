@@ -32,7 +32,7 @@ Locally, changes are saved to `.data/state.json`.
 3. **Vercel:** choose New Project, import the repository and keep the "Other" framework. Add these environment variables:
    - `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`
    - `ANTHROPIC_API_KEY` and/or `GEMINI_API_KEY`
-   - optionally `CLAUDE_MODEL` (default `claude-opus-5-5`) and `GEMINI_MODEL` (default `gemini-3.8-flash`; if unavailable, the app picks the newest flash model)
+   - optionally `CLAUDE_MODEL` (default `claude-opus-5-5`) and `GEMINI_MODEL` (default `gemini-flash-latest`; falls back to other Flash models when busy)
 
    Then deploy. `vercel.json` routes `/api/*` to the Python function, and `public/` is served as static files.
 4. Without Supabase the app still runs on Vercel, but changes live in temporary storage and can reset. The sidebar shows which storage is active.

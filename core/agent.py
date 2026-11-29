@@ -129,10 +129,15 @@ def _gemini_schema(s):
 
 
 _GEMINI_RESOLVED = {}
+GEMINI_DEFAULT = "gemini-flash-latest"   # Google's rolling alias for the current Flash model
+GEMINI_FALLBACKS = ["gemini-3.7-flash", "gemini-3.6-flash", "gemini-3.5-flash", "gemini-2.5-flash"]
 
 
 def _pick_gemini_model(key, exclude=()):
-    """Newest generally-available 'flash' model that supports generateContent."""
+    """Next model to try: the known Flash fallbacks first, then the newest callable 'flash' model."""
+    for m in GEMINI_FALLBACKS:
+        if m not in exclude:
+            return m
     try:
         r = httpx.get("https://generativelanguage.googleapis.com/v1beta/models", params={"key": key, "pageSize": 200}, timeout=20)
         models = [m for m in r.json().get("models", []) if "generateContent" in m.get("supportedGenerationMethods", [])]
@@ -150,7 +155,7 @@ def _pick_gemini_model(key, exclude=()):
 
 def _gemini(msgs, ctx, note):
     key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
-    model = os.environ.get("GEMINI_MODEL") or _GEMINI_RESOLVED.get("model") or "gemini-3.8-flash"
+    model = os.environ.get("GEMINI_MODEL") or _GEMINI_RESOLVED.get("model") or GEMINI_DEFAULT
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
     decls = [{"name": s["name"], "description": s["description"], "parameters": _gemini_schema(s["input_schema"])}
              for s in SPECS]

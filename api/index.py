@@ -42,7 +42,7 @@ def config():
 def ai_status():
     """Model names only (no keys): which Gemini models this key can call."""
     return jsonify({"providers": agent.providers(), "gemini_models": agent.gemini_models(),
-                    "gemini_default": os.environ.get("GEMINI_MODEL") or "gemini-3.8-flash"})
+                    "gemini_default": os.environ.get("GEMINI_MODEL") or agent.GEMINI_DEFAULT})
 
 
 @app.get("/api/dashboard")
