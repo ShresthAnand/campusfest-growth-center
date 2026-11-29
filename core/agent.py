@@ -120,9 +120,29 @@ def _gemini_schema(s):
     return out
 
 
+_GEMINI_RESOLVED = {}
+
+
+def _pick_gemini_model(key):
+    """Newest generally-available 'flash' model that supports generateContent."""
+    try:
+        r = httpx.get("https://generativelanguage.googleapis.com/v1beta/models", params={"key": key, "pageSize": 200}, timeout=20)
+        models = [m for m in r.json().get("models", []) if "generateContent" in m.get("supportedGenerationMethods", [])]
+    except Exception:
+        return None
+    names = [m["name"].split("/", 1)[-1] for m in models]
+    flash = [n for n in names if "flash" in n and not any(x in n for x in ("lite", "image", "tts", "live", "audio", "exp", "preview", "thinking"))]
+    import re
+    def ver(n):
+        m = re.search(r"gemini-(\d+(?:\.\d+)?)", n)
+        return float(m.group(1)) if m else 0
+    pool = flash or names
+    return max(pool, key=lambda n: (ver(n), -len(n))) if pool else None
+
+
 def _gemini(msgs, ctx, note):
     key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
-    model = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+    model = os.environ.get("GEMINI_MODEL") or _GEMINI_RESOLVED.get("model") or "gemini-3.8-flash"
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
     decls = [{"name": s["name"], "description": s["description"], "parameters": _gemini_schema(s["input_schema"])}
              for s in SPECS]
@@ -135,8 +155,17 @@ def _gemini(msgs, ctx, note):
         r = httpx.post(url, params={"key": key}, timeout=90, json={
             "systemInstruction": {"parts": [{"text": SYSTEM}]}, "contents": contents,
             "tools": [{"functionDeclarations": decls}], "generationConfig": {"temperature": 0.2}})
+        if r.status_code == 404 and not _GEMINI_RESOLVED.get("tried"):
+            # model retired or unavailable: ask the API which flash models exist and retry once
+            _GEMINI_RESOLVED["tried"] = True
+            alt = _pick_gemini_model(key)
+            if alt and alt != model:
+                _GEMINI_RESOLVED["model"] = alt
+                model = alt
+                url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+                continue
         if r.status_code != 200:
-            return f"Gemini API error {r.status_code}: {r.text[:300]}"
+            return f"Gemini API error {r.status_code} ({model}): {r.text[:300]}"
         cand = (r.json().get("candidates") or [{}])[0]
         parts = cand.get("content", {}).get("parts", [])
         calls = [p["functionCall"] for p in parts if "functionCall" in p]
