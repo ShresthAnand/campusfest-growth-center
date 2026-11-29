@@ -29,7 +29,10 @@ def _file_path():
 
 
 def _sb():
-    url = os.environ["SUPABASE_URL"].rstrip("/") + "/rest/v1/app_state"
+    base = os.environ["SUPABASE_URL"].strip().rstrip("/")
+    if base.endswith("/rest/v1"):  # accept the "API URL" form as well as the project URL
+        base = base[: -len("/rest/v1")]
+    url = base + "/rest/v1/app_state"
     key = os.environ["SUPABASE_SERVICE_ROLE_KEY"]
     return url, {"apikey": key, "Authorization": f"Bearer {key}", "Content-Type": "application/json"}
 
