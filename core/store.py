@@ -33,8 +33,13 @@ def _sb():
     if base.endswith("/rest/v1"):  # accept the "API URL" form as well as the project URL
         base = base[: -len("/rest/v1")]
     url = base + "/rest/v1/app_state"
-    key = os.environ["SUPABASE_SERVICE_ROLE_KEY"]
-    return url, {"apikey": key, "Authorization": f"Bearer {key}", "Content-Type": "application/json"}
+    key = os.environ["SUPABASE_SERVICE_ROLE_KEY"].strip()
+    headers = {"apikey": key, "Content-Type": "application/json"}
+    # Legacy service_role keys are JWTs and also go in Authorization. New-style
+    # secret keys (sb_secret_...) are not JWTs: sending them as Bearer gives 401.
+    if not key.startswith("sb_"):
+        headers["Authorization"] = f"Bearer {key}"
+    return url, headers
 
 
 def load_all():
