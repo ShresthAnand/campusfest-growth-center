@@ -1,6 +1,6 @@
 """The Growth Analyst copilot: a tool-use loop over live app data.
 Supports Claude (Anthropic SDK) and Gemini (REST), whichever key is set."""
-import copy, json, os
+import copy, json, os, time
 import httpx
 from .tools import SPECS, ToolContext
 
@@ -123,14 +123,14 @@ def _gemini_schema(s):
 _GEMINI_RESOLVED = {}
 
 
-def _pick_gemini_model(key):
+def _pick_gemini_model(key, exclude=()):
     """Newest generally-available 'flash' model that supports generateContent."""
     try:
         r = httpx.get("https://generativelanguage.googleapis.com/v1beta/models", params={"key": key, "pageSize": 200}, timeout=20)
         models = [m for m in r.json().get("models", []) if "generateContent" in m.get("supportedGenerationMethods", [])]
     except Exception:
         return None
-    names = [m["name"].split("/", 1)[-1] for m in models]
+    names = [m["name"].split("/", 1)[-1] for m in models if m["name"].split("/", 1)[-1] not in exclude]
     flash = [n for n in names if "flash" in n and not any(x in n for x in ("lite", "image", "tts", "live", "audio", "exp", "preview", "thinking"))]
     import re
     def ver(n):
@@ -151,10 +151,21 @@ def _gemini(msgs, ctx, note):
             d.pop("parameters")
     contents = [{"role": "user" if m["role"] == "user" else "model", "parts": [{"text": m["content"]}]} for m in msgs]
     contents[-1]["parts"][0]["text"] = note + "\n\n" + contents[-1]["parts"][0]["text"]
-    for _ in range(MAX_STEPS):
+    busy_retries, tried = 0, {model}
+    for _ in range(MAX_STEPS + 4):
         r = httpx.post(url, params={"key": key}, timeout=90, json={
             "systemInstruction": {"parts": [{"text": SYSTEM}]}, "contents": contents,
             "tools": [{"functionDeclarations": decls}], "generationConfig": {"temperature": 0.2}})
+        if r.status_code in (429, 500, 503) and busy_retries < 4:
+            # overloaded: back off, and after two misses switch to another available flash model
+            busy_retries += 1
+            if busy_retries >= 2:
+                alt = _pick_gemini_model(key, exclude=tried)
+                if alt:
+                    tried.add(alt); model = alt
+                    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+            time.sleep(1.5 * busy_retries)
+            continue
         if r.status_code == 404 and not _GEMINI_RESOLVED.get("tried"):
             # model retired or unavailable: ask the API which flash models exist and retry once
             _GEMINI_RESOLVED["tried"] = True
